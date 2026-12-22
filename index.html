@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Видатні інформатики та програмісти</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html">IT<span>.</span>Легенди</a>
+      <nav class="nav" id="nav">
+        <a href="index.html" class="active">Головна</a>
+        <a href="timeline.html">Хронологія</a>
+        <a href="contact.html">Зворотний зв'язок</a>
+      </nav>
+      <div class="header__buttons">
+        <button class="icon-btn" id="themeToggle" title="Змінити тему">☾</button>
+        <button class="icon-btn burger" id="burger" title="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Видатні інформатики та програмісти</h1>
+        <p>Тут зібрані люди, без яких не було б комп'ютерів, мов програмування та інтернету. Натисніть на картку щоб почитати про людину детальніше.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section__title">Особистості</h2>
+        <p class="section__subtitle">Знайдіть за іменем або відфільтруйте за регіоном</p>
+
+        <div class="toolbar">
+          <input type="text" class="search" id="search" placeholder="Пошук за іменем...">
+          <div class="filters">
+            <button class="filter-btn active" data-filter="all">Усі</button>
+            <button class="filter-btn" data-filter="world">Світ</button>
+            <button class="filter-btn" data-filter="ukraine">Україна</button>
+          </div>
+        </div>
+
+        <div class="grid">
+      <a class="card" href="persons/lovelace.html" data-name="Ада Лавлейс" data-region="world">
+        <div class="photo">АЛ
+          <img src="images/lovelace.jpg" alt="Ада Лавлейс" onerror="this.style.display='none'">
+        </div>
+        <div class="card__body">
+          <span class="tag">Перша програмістка</span>
+          <h3 class="card__name">Ада Лавлейс</h3>
+          <p class="card__years">1815–1852</p>
+          <p class="card__text">Вважається першою програмісткою, хоча комп'ютерів тоді ще не було.</p>
+        </div>
+      </a>
+      <a class="card" href="persons/turing.html" data-name="Алан Тюрінг" data-region="world">
+        <div class="photo">АТ
+          <img src="images/turing.jpg" alt="Алан Тюрінг" onerror="this.style.display='none'">
+        </div>
+        <div class="card__body">
+          <span class="tag">Теорія обчислень</span>
+          <h3 class="card__name">Алан Тюрінг</h3>
+          <p class="card__years">1912–1954</p>
+          <p class="card__text">Його називають батьком інформатики і штучного інтелекту.</p>
+        </div>
+      </a>
+      <a class="card" href="persons/hopper.html" data-name="Грейс Хоппер" data-region="world">
+        <div class="photo">ГХ
+          <img src="images/hopper.jpg" alt="Грейс Хоппер" onerror="this.style.display='none'">
+        </div>
+        <div class="card__body">
+          <span class="tag">Мови програмування</span>
+          <h3 class="card__name">Грейс Хоппер</h3>
+          <p class="card__years">1906–1992</p>
+          <p class="card__text">Зробила один з перших компіляторів, а ще з її ідей виросла мова COBOL.</p>
+        </div>
+      </a>
+      <a class="card" href="persons/kravchuk.html" data-name="Михайло Кравчук" data-region="ukraine">
+        <div class="photo">МК
+          <img src="images/kravchuk.jpg" alt="Михайло Кравчук" onerror="this.style.display='none'">
+        </div>
+        <div class="card__body">
+          <span class="tag">Математика і кодування</span>
+          <h3 class="card__name">Михайло Кравчук</h3>
+          <p class="card__years">1892–1942</p>
+          <p class="card__text">Математик з Волині, його многочлени зараз використовують в теорії кодування.</p>
+        </div>
+      </a>
+      <a class="card" href="persons/glushkov.html" data-name="Віктор Глушков" data-region="ukraine">
+        <div class="photo">ВГ
+          <img src="images/glushkov.jpg" alt="Віктор Глушков" onerror="this.style.display='none'">
+        </div>
+        <div class="card__body">
+          <span class="tag">Кібернетика</span>
+          <h3 class="card__name">Віктор Глушков</h3>
+          <p class="card__years">1923–1982</p>
+          <p class="card__text">Заснував Інститут кібернетики в Києві, по суті з нього почалась українська кібернетика.</p>
+        </div>
+      </a>
+      <a class="card" href="persons/yushchenko.html" data-name="Катерина Ющенко" data-region="ukraine">
+        <div class="photo">КЮ
+          <img src="images/yushchenko.jpg" alt="Катерина Ющенко" onerror="this.style.display='none'">
+        </div>
+        <div class="card__body">
+          <span class="tag">Мови програмування</span>
+          <h3 class="card__name">Катерина Ющенко</h3>
+          <p class="card__years">1919–2001</p>
+          <p class="card__text">Придумала мову «Адресне програмування», одну з перших мов високого рівня.</p>
+        </div>
+      </a>
+      <a class="card" href="persons/berners-lee.html" data-name="Тім Бернерс-Лі" data-region="world">
+        <div class="photo">ТБ
+          <img src="images/berners-lee.jpg" alt="Тім Бернерс-Лі" onerror="this.style.display='none'">
+        </div>
+        <div class="card__body">
+          <span class="tag">Всесвітня павутина</span>
+          <h3 class="card__name">Тім Бернерс-Лі</h3>
+          <p class="card__years">нар. 1955</p>
+          <p class="card__text">Людина яка придумала веб: WWW, HTML і HTTP.</p>
+        </div>
+      </a>
+      <a class="card" href="persons/ritchie.html" data-name="Денніс Рітчі" data-region="world">
+        <div class="photo">ДР
+          <img src="images/ritchie.jpg" alt="Денніс Рітчі" onerror="this.style.display='none'">
+        </div>
+        <div class="card__body">
+          <span class="tag">Мови й ОС</span>
+          <h3 class="card__name">Денніс Рітчі</h3>
+          <p class="card__years">1941–2011</p>
+          <p class="card__text">Створив мову C і разом з колегою зробив Unix.</p>
+        </div>
+      </a>
+      <a class="card" href="persons/torvalds.html" data-name="Лінус Торвальдс" data-region="world">
+        <div class="photo">ЛТ
+          <img src="images/torvalds.jpg" alt="Лінус Торвальдс" onerror="this.style.display='none'">
+        </div>
+        <div class="card__body">
+          <span class="tag">Відкритий код</span>
+          <h3 class="card__name">Лінус Торвальдс</h3>
+          <p class="card__years">нар. 1969</p>
+          <p class="card__text">Написав ядро Linux і Git, яким користуються майже всі програмісти.</p>
+        </div>
+      </a>
+        </div>
+        <p class="empty" id="empty">Нікого не знайдено. Спробуйте інший запит.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 «Видатні інформатики та програмісти». Виробничо-технологічна практика, група ІПЗ-42.</p>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

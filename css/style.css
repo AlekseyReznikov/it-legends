@@ -1,0 +1,393 @@
+/* =========================================================
+   Сайт «Видатні інформатики та програмісти»
+   Основний файл стилів
+   ========================================================= */
+
+/* ---------- Змінні кольорів (світла тема) ---------- */
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --text: #1d2230;
+  --muted: #5d6475;
+  --primary: #1f3a5f;      /* темно-синій */
+  --accent: #d9822b;       /* бурштиновий */
+  --border: #e2e0d8;
+  --shadow: 0 4px 16px rgba(20, 30, 50, 0.08);
+  --radius: 12px;
+}
+
+/* ---------- Темна тема (вмикається класом на <body>) ---------- */
+body.dark {
+  --bg: #12151c;
+  --surface: #1c2230;
+  --text: #e8eaf0;
+  --muted: #a3aabb;
+  --primary: #8fb3e0;
+  --accent: #f0a050;
+  --border: #2c3445;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Базові стилі ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+}
+
+a { color: var(--primary); }
+img { max-width: 100%; display: block; }
+
+.container { width: 92%; max-width: 1100px; margin: 0 auto; }
+
+/* ---------- Шапка і навігація ---------- */
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  gap: 16px;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.logo span { color: var(--accent); }
+
+.nav { display: flex; gap: 24px; align-items: center; }
+.nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover,
+.nav a.active { border-bottom-color: var(--accent); }
+
+.header__buttons { display: flex; gap: 8px; }
+
+.icon-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.icon-btn:hover { border-color: var(--accent); }
+
+.burger { display: none; }   /* показується лише на мобільних */
+
+/* ---------- Головний банер ---------- */
+.hero {
+  background: var(--primary);
+  color: #fff;
+  padding: 64px 0 56px;
+}
+body.dark .hero { background: #1a2a42; }
+.hero h1 { font-size: 2.4rem; line-height: 1.2; margin-bottom: 12px; }
+.hero p { max-width: 640px; font-size: 1.1rem; opacity: 0.9; }
+
+/* ---------- Секції ---------- */
+.section { padding: 48px 0; }
+.section__title { font-size: 1.7rem; margin-bottom: 8px; }
+.section__subtitle { color: var(--muted); margin-bottom: 24px; }
+
+/* ---------- Пошук і фільтри ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.search {
+  flex: 1 1 260px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.filter-btn {
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.filter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ---------- Сітка карток ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-4px); }
+.card.hidden { display: none; }
+
+.card__body { padding: 16px 18px 20px; }
+.card__name { font-size: 1.15rem; margin-bottom: 2px; }
+.card__years { color: var(--muted); font-size: 0.9rem; margin-bottom: 8px; }
+.card__text { font-size: 0.95rem; }
+
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 2px 10px;
+  border-radius: 20px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.empty { color: var(--muted); display: none; padding: 24px 0; }
+
+/* ---------- Фото (із запасним варіантом — ініціали) ---------- */
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Сторінка особистості ---------- */
+.breadcrumbs { font-size: 0.9rem; color: var(--muted); padding: 20px 0 0; }
+
+.person {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 40px;
+  align-items: start;
+  padding: 24px 0 48px;
+}
+
+.person__figure {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 88px;
+}
+.person__figure .photo { aspect-ratio: 3 / 4; font-size: 4rem; }
+.person__figure figcaption { padding: 12px 16px; font-size: 0.9rem; color: var(--muted); }
+
+.person h1 { font-size: 2.1rem; line-height: 1.2; }
+.person__years { color: var(--muted); margin-bottom: 20px; }
+.person h2 { font-size: 1.3rem; margin: 28px 0 12px; color: var(--primary); }
+
+.facts {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px 20px;
+}
+.facts div {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.facts div:last-child { border-bottom: none; }
+.facts dt { color: var(--muted); }
+
+.achievements { padding-left: 20px; }
+.achievements li { margin-bottom: 8px; }
+
+.fact-box {
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  padding: 14px 18px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.btn:hover { border-color: var(--accent); }
+.btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ---------- Хронологія ---------- */
+.timeline { position: relative; margin: 24px 0; padding-left: 32px; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--border);
+}
+
+.event {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+.event.visible { opacity: 1; transform: none; }   /* клас додає JavaScript */
+.event::before {
+  content: "";
+  position: absolute;
+  left: -30px;
+  top: 18px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg);
+}
+.event__year { font-weight: 700; color: var(--accent); }
+
+/* ---------- Форма зворотного зв'язку ---------- */
+.form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  max-width: 640px;
+}
+.form__group { margin-bottom: 18px; }
+.form label { display: block; font-weight: 600; margin-bottom: 6px; }
+.form input,
+.form select,
+.form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.form textarea { min-height: 120px; resize: vertical; }
+.form .invalid { border-color: #d64545; }
+.error { color: #d64545; font-size: 0.85rem; min-height: 1.2em; margin-top: 4px; }
+.counter { color: var(--muted); font-size: 0.85rem; text-align: right; }
+.checkbox { display: flex; gap: 8px; align-items: center; font-weight: 400 !important; }
+.checkbox input { width: auto; }
+.success {
+  display: none;
+  background: #e5f4e8;
+  color: #1f6b33;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+
+/* ---------- Підвал ---------- */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* =========================================================
+   Адаптивність
+   ========================================================= */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .person { grid-template-columns: 1fr; }
+  .person__figure { position: static; max-width: 360px; }
+}
+
+@media (max-width: 680px) {
+  .burger { display: block; }
+  .nav {
+    display: none;                 /* меню ховається */
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+  }
+  .nav.open { display: flex; }     /* відкривається кнопкою-бургером */
+  .grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.8rem; }
+  .facts div { grid-template-columns: 1fr; gap: 2px; }
+}

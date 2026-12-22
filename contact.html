@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Зворотний зв'язок — Видатні інформатики</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html">IT<span>.</span>Легенди</a>
+      <nav class="nav" id="nav">
+        <a href="index.html">Головна</a>
+        <a href="timeline.html">Хронологія</a>
+        <a href="contact.html" class="active">Зворотний зв'язок</a>
+      </nav>
+      <div class="header__buttons">
+        <button class="icon-btn" id="themeToggle" title="Змінити тему">☾</button>
+        <button class="icon-btn burger" id="burger" title="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+  <main class="container section">
+    <h1 class="section__title">Зворотний зв'язок</h1>
+    <p class="section__subtitle">Запропонуйте нову особистість для сайту або залиште відгук</p>
+
+    <form class="form" id="feedbackForm" novalidate>
+      <div class="success" id="success"></div>
+
+      <div class="form__group">
+        <label for="name">Ім'я</label>
+        <input type="text" id="name" placeholder="Ваше ім'я">
+        <p class="error" id="nameError"></p>
+      </div>
+
+      <div class="form__group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="name@gmail.com">
+        <p class="error" id="emailError"></p>
+      </div>
+
+      <div class="form__group">
+        <label for="topic">Тема</label>
+        <select id="topic">
+          <option value="">— Оберіть тему —</option>
+          <option value="person">Запропонувати особистість</option>
+          <option value="error">Повідомити про помилку</option>
+          <option value="review">Відгук про сайт</option>
+        </select>
+        <p class="error" id="topicError"></p>
+      </div>
+
+      <div class="form__group">
+        <label for="message">Повідомлення</label>
+        <textarea id="message" maxlength="500" placeholder="Ваше повідомлення..."></textarea>
+        <p class="counter" id="counter">0 / 500</p>
+        <p class="error" id="messageError"></p>
+      </div>
+
+      <div class="form__group">
+        <label class="checkbox"><input type="checkbox" id="agree"> Погоджуюся на обробку персональних даних</label>
+        <p class="error" id="agreeError"></p>
+      </div>
+
+      <button type="submit" class="btn btn--primary">Надіслати</button>
+    </form>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 «Видатні інформатики та програмісти». Виробничо-технологічна практика, група ІПЗ-42.</p>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
